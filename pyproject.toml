@@ -17,7 +17,7 @@ smartypants = "^2.0.1"
 
 [tool.poetry.group.dev.dependencies]
 mypy = "^1.15.0"
-pylint = "^3.3.4"
+pylint = ">=3.3.4,<5.0.0"
 autopep8 = "^2.3.2"
 sphinx = "^8.2.0"
 sphinx-rtd-theme = "^3.0.2"
