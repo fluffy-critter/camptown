@@ -160,6 +160,18 @@ def seconds_datetime(seconds):
     return ' '.join(parts) if parts else '0s'
 
 
+def split_discs(tracks):
+    """ Convert a span of tracks into an array of discs """
+    cur_disc: list[dict] = []
+    discs: list[list[dict]] = []
+    for track in tracks:
+        if track.get('new_disc') or not cur_disc:
+            cur_disc = []
+            discs.append(cur_disc)
+        cur_disc.append(track)
+    return discs
+
+
 def process(album, output_dir,
             footer_urls: typing.Optional[list[tuple[str, str]]] = None,
             file_callback: typing.Optional[FileCallback] = None) -> set[str]:
@@ -206,13 +218,15 @@ def process(album, output_dir,
             f'<a href="{url}" target="_blank" rel="noopener">{text}</a>'
             for url, text in urls]))
 
+    discs = split_discs(album.get('tracks', []))
+
     for tmpl in ('index.html', 'player.js', 'player.css'):
         LOGGER.info("Writing %s", tmpl)
         template = env.get_template(tmpl)
         with open(os.path.join(output_dir, tmpl), 'w', encoding='utf8') as outfile:
             outfile.write(template.render(album=album,
                                           theme=album.get('theme', {}),
-                                          tracks=album.get('tracks', []),
+                                          discs=discs,
                                           footer_text=footer_text,
                                           version=__version__,
                                           ))

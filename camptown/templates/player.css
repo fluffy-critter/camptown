@@ -221,6 +221,7 @@ figcaption::after {
 #tracklist {
     width: 100%;
     border-collapse: collapse;
+    border-bottom: solid color-mix(in srgb, var(--foreground) 30%, var(--background)) 1px;
 }
 
 tr.file:hover {
@@ -233,6 +234,9 @@ tr.file:hover {
 
 tr.track:not(:first-child) td {
     border-top: solid color-mix(in srgb, var(--foreground) 20%, var(--background)) 1px;
+}
+tr.track.first:not(:first-child) td {
+    border-top: solid color-mix(in srgb, var(--foreground) 30%, var(--background)) 1px;
 }
 tr.track td {
     /*padding: 1ex 0 0.25ex 0;*/
@@ -248,6 +252,12 @@ tr.extinfo td {
     height: auto;
 }
 
+tr.heading td.track {
+    font-weight: bold;
+    font-size: 110%;
+    padding: 3px 0 0 3px;
+}
+
 #tracklist td {
     vertical-align: baseline;
 }
@@ -260,6 +270,13 @@ tr.extinfo td {
     border-style: solid none;
     border-color: var(--highlight);
     border-width: 2px;
+}
+
+#tracklist td.disc {
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    border-right: solid color-mix(in srgb, var(--foreground) 20%, var(--background)) 1px;
 }
 
 #tracklist td.idx {
