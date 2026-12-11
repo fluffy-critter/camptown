@@ -277,6 +277,7 @@ tr.heading td.track {
     text-align: center;
     vertical-align: middle;
     border-right: solid color-mix(in srgb, var(--foreground) 20%, var(--background)) 1px;
+    background-color: color-mix(in srgb, var(--foreground) 5%, var(--background));
 }
 
 #tracklist td.idx {
