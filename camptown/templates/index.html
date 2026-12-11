@@ -31,18 +31,22 @@
         <span id="notracklist"></span>
         <header>
             <div id="title">
-                <h1>{%- if album.album_url -%}
-                    <a id="album" href="{{album.album_url}}" target="_blank" rel="noopener">{{album.title}}</a>
-                    {%- else -%}
-                    <span id="album">{{album.title}}</span>
-                    {%- endif -%}
-                </h1>
-                <h2>by {% if album.artist_url -%}
-                    <a id="artist" href="{{album.artist_url}}" target="_blank" rel="noopener">{{album.artist}}</a>
-                    {%- else -%}
-                    <span id="artist">{{album.artist}}</span>
-                    {%- endif -%}
-                </h2>
+                {% if album.title %}
+                    <h1>{%- if album.album_url -%}
+                        <a id="album" href="{{album.album_url}}" target="_blank" rel="noopener">{{album.title}}</a>
+                        {%- else -%}
+                        <span id="album">{{album.title}}</span>
+                        {%- endif -%}
+                    </h1>
+                {% endif %}
+                {% if album.artist %}
+                    <h2>by {% if album.artist_url -%}
+                        <a id="artist" href="{{album.artist_url}}" target="_blank" rel="noopener">{{album.artist}}</a>
+                        {%- else -%}
+                        <span id="artist">{{album.artist}}</span>
+                        {%- endif -%}
+                    </h2>
+                {% endif %}
             </div>
             <div class="player">
                 <audio controls></audio>
@@ -76,64 +80,81 @@
 
         <main>
             <table id="tracklist">
-                {% for track in tracks %}
-                <tr class="track{% if track.filename %} file{%endif %}{% if track.explicit %} explicit{% endif %}">
+                {%- for tracks in discs -%}
+                    {% set ns = namespace(track_num = 0) %}
+                    {% set disc_num = loop.index %}
+                    {%- for track in tracks -%}
+                        <tr class="track
+                            {% if track.filename %}file{% endif %}
+                            {% if track.explicit %}explicit{% endif %}
+                            {% if track.heading %}heading{% endif %}
+                            {% if loop.index == 1 %}first{% endif %}
+                        ">
+                            {% if discs|length > 1 and loop.index == 1 %}
+                                <td class="disc" rowspan={{loop.length*2}}>{{ disc_num }}</td>
+                            {% endif %}
 
-                    <td class="idx">{{loop.index}}.</td>
+                            {% if not track.track_num is false %}
+                            <td class="idx">
+                                {% set ns.track_num = track.track_num if 'track_num' in track else ns.track_num + 1 %}
+                                {{ ns.track_num }}.
+                            </td>
+                            {% endif %}
 
-                    <td class="track">
-                        {%- if track.filename -%}
-                        <a class="title" href="{{track.filename}}">{{ track_title(track) }}</a>
-                        {%- else -%}
-                        <span class="title">{{ track_title(track) }}</span>
-                        {%- endif -%}
-                        {%- if track.artist %}<span class="artist">{{ track.artist }}</span>{% endif -%}
+                            <td class="track" {% if track.track_num is false %}colspan=2{% endif%}>
+                                {%- if track.filename -%}
+                                <a class="title" href="{{track.filename}}">{{ track_title(track) }}</a>
+                                {%- else -%}
+                                <span class="title">{{ track_title(track) }}</span>
+                                {%- endif -%}
+                                {%- if track.artist %}<span class="artist">{{ track.artist }}</span>{% endif -%}
 
-                        {%- if track.artwork -%}
-                        {{track.artwork|artwork_img(alt="Track art")}}
-                        {%- endif -%}
-                    </td>
+                                {%- if track.artwork -%}
+                                {{track.artwork|artwork_img(alt="Track art")}}
+                                {%- endif -%}
+                            </td>
 
-                    <td class="disclosure lyrics">
-                        {%- if track.lyrics -%}
-                        <button aria-label="Show lyrics" data-disclosure="lyrics_{{loop.index}}">lyrics</button>
-                        {%- endif -%}
-                    </td>
+                            <td class="disclosure lyrics">
+                                {%- if track.lyrics -%}
+                                <button aria-label="Show lyrics" data-disclosure="lyrics_{{disc_num}}_{{loop.index}}">lyrics</button>
+                                {%- endif -%}
+                            </td>
 
-                    <td class="disclosure about">
-                        {%- if track.about -%}
-                        <button aria-label="Show track information" data-disclosure="about_{{loop.index}}">info</button>
-                        {%- endif -%}
-                    </td>
+                            <td class="disclosure about">
+                                {%- if track.about -%}
+                                <button aria-label="Show track information" data-disclosure="about_{{disc_num}}_{{loop.index}}">info</button>
+                                {%- endif -%}
+                            </td>
 
-                    <td class="duration">
-                        {%- if 'duration' in track -%}
-                            <time datetime="{{track.duration|datetime}}">{{track.duration|timestamp}}</time>
-                        {%- endif -%}
-                    </td>
-                </tr>
+                            <td class="duration">
+                                {%- if 'duration' in track -%}
+                                    <time datetime="{{track.duration|datetime}}">{{track.duration|timestamp}}</time>
+                                {%- endif -%}
+                            </td>
+                        </tr>
 
-                <tr class="extinfo">
-                    <td></td>
-                    <td colspan=3>
-                        {% if track.lyrics %}
-                        <input type="checkbox" id="lyrics_{{loop.index}}">
-                        <figure class="lyrics">
-                            <figcaption>Lyrics</figcaption>
-                            <div>{{track.lyrics|lyrics}}</div>
-                        </figure>
-                        {% endif %}
+                        <tr class="extinfo">
+                            <td></td>
+                            <td colspan=3>
+                                {% if track.lyrics %}
+                                <input type="checkbox" id="lyrics_{{disc_num}}_{{loop.index}}">
+                                <figure class="lyrics">
+                                    <figcaption>Lyrics</figcaption>
+                                    <div>{{track.lyrics|lyrics}}</div>
+                                </figure>
+                                {% endif %}
 
-                        {% if track.about %}
-                        <input type="checkbox" id="about_{{loop.index}}">
-                        <figure class="about">
-                            <figcaption>About this track</figcaption>
-                            <div>{{track.about|markdown}}</div>
-                        </figure>
-                        {% endif %}
-                    </td>
-                </tr>
-                {% endfor %}
+                                {% if track.about %}
+                                <input type="checkbox" id="about_{{disc_num}}_{{loop.index}}">
+                                <figure class="about">
+                                    <figcaption>About this track</figcaption>
+                                    <div>{{track.about|markdown}}</div>
+                                </figure>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {%- endfor -%}
+                {%- endfor -%}
             </table>
         </main>
         {% if not theme.hide_footer %}

@@ -84,10 +84,13 @@ for each track:
 * ``explicit``: Whether this track contains explicit lyrics
 * ``duration``: The length of the track (in seconds)
 * ``lyrics``: The lyrics of the song, either as a big newline-separated
-  string or as a :py:class:`list` of strings (one per line).
+  string or as a :py:class:`list` of strings (one per line)
 * ``about``: The extended information of the track, either as a
   newline-separated string or as a :py:class:`list` of strings (one per
   line). This text may be formatted with `markdown <https://commonmark.org/>`_.
+* ``new_disc``: If true, this indicates that this track starts a new disc in a multi-disc set
+* ``heading``: If true, this will style the track as being a header row
+* ``track_num``: If set, this overrides the automatic track numbering; if set to ``False`` then no track number will be shown at all (generally only desirable if ``heading`` is true)
 
 Theme
 -----

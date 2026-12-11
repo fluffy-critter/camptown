@@ -1,0 +1,50 @@
+{
+    "tracks": [{
+        "title": "The first track",
+        "filename": "test.mp3",
+        "about": "This is a test",
+        "lyrics": "testing, testing, testing"
+    }, {
+        "title": "The second track",
+        "filename": "test.mp3"
+    }, {
+        "title": "The third track",
+        "filename": "test.mp3"
+    }, {
+        "title": "The fifth track",
+        "filename": "test.mp3",
+        "track_num": 5
+    }, {
+        "title": "The sixth track",
+        "filename": "test.mp3"
+    }, {
+        "new_disc": true,
+        "title": "Bonus song one",
+        "filename": "test.mp3"
+    }, {
+        "title": "Bonus song two",
+        "filename": "test.mp3"
+    }, {
+        "title": "Bonus song three",
+        "filename": "test.mp3"
+    }, {
+        "title": "Bonus song four",
+        "filename": "test.mp3"
+    }, {
+        "title": "Extra content",
+        "heading": true,
+        "new_disc": true,
+        "track_num": false
+    }, {
+        "title": "Test one",
+        "filename": "test.mp3"
+    }, {
+        "title": "Test two",
+        "filename": "test.mp3"
+    }, {
+        "title": "Test three",
+        "filename": "test.mp3",
+        "about": "This is a test",
+        "lyrics": "testing, testing, testing"
+    }]
+}

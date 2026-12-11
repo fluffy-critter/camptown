@@ -15,6 +15,7 @@ test: setup
 	mkdir -p test_output/album
 	poetry run python3 -m camptown -vvv test/album/album.json test_output/album
 	poetry run python3 -m camptown -vvv test/responsive/album.json test_output/responsive
+	poetry run python3 -m camptown -vvv test/headings/album.json test_output/headings
 
 .PHONY: pylint
 pylint:
